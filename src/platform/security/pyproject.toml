@@ -1,0 +1,21 @@
+[project]
+name = "platform-security"
+version = "0.1.0"
+description = "Keycloak OAuth 2.0 / OpenID Connect integration, token validation and FastAPI authorization"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "platform-core",
+  "platform-web",
+  "pydantic-settings>=2.16.4",
+  "pyjwt[crypto]>=2.10",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-core = { workspace = true }
+platform-web = { workspace = true }

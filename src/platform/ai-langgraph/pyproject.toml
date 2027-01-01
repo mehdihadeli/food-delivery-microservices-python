@@ -1,0 +1,22 @@
+[project]
+name = "platform-ai-langgraph"
+version = "0.1.0"
+description = "LangChain and LangGraph integration: chat models, embeddings, agents as tools, MCP tools, A2A and orchestration"
+requires-python = ">=3.13"
+dependencies = [
+  "dishka>=1.10",
+  "langchain>=1.7",
+  "langchain-ollama>=1.2",
+  "langchain-openai>=1.8",
+  "langgraph>=1.3",
+  "langgraph-supervisor>=0.0.31",
+  "langgraph-swarm>=0.1",
+  "platform-ai",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-ai = { workspace = true }

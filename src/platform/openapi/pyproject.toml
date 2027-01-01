@@ -1,0 +1,20 @@
+[project]
+name = "platform-openapi"
+version = "0.1.0"
+description = "Versioned OpenAPI documents with Swagger UI, Scalar and security schemes for FastAPI"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.168",
+  "platform-abstractions",
+  "platform-web",
+  "pydantic-settings>=2.16.4",
+  "scalar-fastapi>=1.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-abstractions = { workspace = true }
+platform-web = { workspace = true }

@@ -1,0 +1,1 @@
+"""Shared Catalogs persistence infrastructure."""

@@ -1,0 +1,211 @@
+[project]
+name = "vertical-slice-monorepo"
+version = "0.1.0"
+description = "Python vertical slice architecture sample organised as a uv workspace"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    { include-group = "lint" },
+    { include-group = "test" },
+    { include-group = "typecheck" },
+    { include-group = "audit" },
+    "prek>=0.6.1",
+]
+lint = [
+    "ruff",
+    "tombi>=1.12.0",
+]
+test = [
+    "platform-abstractions",
+    "platform-core",
+    "platform-serialization",
+    "platform-validation",
+    "platform-caching",
+    "platform-resiliency",
+    "platform-opentelemetry",
+    "platform-health-check",
+    "platform-web",
+    "platform-openapi",
+    "platform-security",
+    "platform-persistence-postgres",
+    "platform-persistence-mongo",
+    "platform-persistence-eventstore",
+    "platform-messaging",
+    "platform-testing",
+    "platform-ai",
+    "platform-vectordb",
+    "platform-ai-pydantic-ai",
+    "platform-ai-langgraph",
+    "platform-ai-agent-framework",
+    "aiosqlite>=0.21",
+    "fakeredis>=2.30",
+    "mongomock>=4.3",
+    "catalogs",
+    "food-delivery-contracts",
+    "catalogs-testkit",
+    "testcontainers[mongodb,postgres,rabbitmq,redis]>=4.15.0",
+    "coverage",
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "httpx",
+]
+typecheck = [
+    "ty",
+]
+audit = [
+    "pip-audit>=2.10.1",
+]
+docs = [
+    "zensical",
+    "mkdocstrings-python",
+]
+load = [
+    "locust>=2.48.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = [
+    "src/services/catalogs/src",
+    "src/shared/contracts/src",
+    "tests/catalogs-testkit/src",
+    "src/platform/abstractions/src",
+    "src/platform/core/src",
+    "src/platform/serialization/src",
+    "src/platform/validation/src",
+    "src/platform/caching/src",
+    "src/platform/resiliency/src",
+    "src/platform/opentelemetry/src",
+    "src/platform/health-check/src",
+    "src/platform/web/src",
+    "src/platform/openapi/src",
+    "src/platform/security/src",
+    "src/platform/persistence-postgres/src",
+    "src/platform/persistence-mongo/src",
+    "src/platform/persistence-eventstore/src",
+    "src/platform/messaging/src",
+    "src/platform/testing/src",
+    "src/platform/ai/src",
+    "src/platform/vectordb/src",
+    "src/platform/ai-pydantic-ai/src",
+    "src/platform/ai-langgraph/src",
+    "src/platform/ai-agent-framework/src",
+]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D", "CPY", "COM812", "ISC001"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "PLR2004", "ANN", "INP001", "ARG", "PLR0913"]
+"**/migrations/versions/*.py" = ["INP001"]
+# Feature-slice module paths mirror the reference layout and cannot be wrapped.
+"src/services/catalogs/src/catalogs/products/configuration.py" = ["E501"]
+"src/services/catalogs/src/catalogs/products/models/product.py" = ["E501"]
+"src/services/catalogs/tests/unit/domain/test_product.py" = ["E501"]
+"src/platform/samples/**/main.py" = ["INP001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["catalogs", "catalogs_testkit", "food_delivery_contracts", "platform_abstractions", "platform_core", "platform_serialization", "platform_validation", "platform_caching", "platform_resiliency", "platform_opentelemetry", "platform_health_check", "platform_web", "platform_openapi", "platform_security", "platform_persistence_postgres", "platform_persistence_mongo", "platform_persistence_eventstore", "platform_messaging", "platform_testing", "platform_ai", "platform_vectordb", "platform_ai_pydantic_ai", "platform_ai_langgraph", "platform_ai_agent_framework"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ty]
+# All rules are enabled as "error" by default; no need to specify unless overriding.
+# Example override: relax a rule for the entire project (uncomment if needed).
+# rules.TY015 = "warn"  # For invalid-argument-type, warn instead of error.
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+possibly-unresolved-reference = "error"
+unused-ignore-comment = "warn"
+
+[tool.pytest.ini_options]
+testpaths = ["src", "tests"]
+# importlib mode does not add test directories to sys.path, so shared test helper modules are listed here.
+pythonpath = ["src/platform/persistence-postgres/tests"]
+addopts = "-ra --strict-markers --import-mode=importlib --cov --cov-report=term-missing --cov-fail-under=80"
+python_functions = ["should_*"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+xfail_strict = true
+markers = [
+    "unit: isolated test with no external services",
+    "integration: needs Docker containers (PostgreSQL, RabbitMQ, MongoDB) via testcontainers",
+    "dependency: checks that the service container resolves its dependencies",
+    "end_to_end: drives a running service through HTTP, with Keycloak and the whole stack in containers",
+    "load: Locust load scenario, never collected by default",
+    "skip_ci: runs locally only",
+]
+
+[tool.coverage.run]
+source = ["catalogs", "catalogs_testkit", "food_delivery_contracts", "platform_abstractions", "platform_core", "platform_serialization", "platform_validation", "platform_caching", "platform_resiliency", "platform_opentelemetry", "platform_health_check", "platform_web", "platform_openapi", "platform_security", "platform_persistence_postgres", "platform_persistence_mongo", "platform_persistence_eventstore", "platform_messaging", "platform_testing", "platform_ai", "platform_vectordb", "platform_ai_pydantic_ai", "platform_ai_langgraph", "platform_ai_agent_framework"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "if typing.TYPE_CHECKING:",
+    "@overload",
+    "@typing.overload",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+    "raise NotImplementedError",
+    "\\.\\.\\.",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.uv.sources]
+platform-abstractions = { workspace = true }
+platform-core = { workspace = true }
+platform-serialization = { workspace = true }
+platform-validation = { workspace = true }
+platform-caching = { workspace = true }
+platform-resiliency = { workspace = true }
+platform-opentelemetry = { workspace = true }
+platform-health-check = { workspace = true }
+platform-web = { workspace = true }
+platform-openapi = { workspace = true }
+platform-security = { workspace = true }
+platform-persistence-postgres = { workspace = true }
+platform-persistence-mongo = { workspace = true }
+platform-persistence-eventstore = { workspace = true }
+platform-messaging = { workspace = true }
+platform-testing = { workspace = true }
+platform-ai = { workspace = true }
+platform-vectordb = { workspace = true }
+platform-ai-pydantic-ai = { workspace = true }
+platform-ai-langgraph = { workspace = true }
+platform-ai-agent-framework = { workspace = true }
+catalogs = { workspace = true }
+food-delivery-contracts = { workspace = true }
+catalogs-testkit = { workspace = true }
+
+[tool.uv.workspace]
+exclude = ["src/platform/samples"]
+members = [
+    "src/services/catalogs",
+    "src/shared/contracts",
+    "tests/catalogs-testkit",
+    "src/platform/*",
+    ".",
+]

@@ -1,0 +1,21 @@
+[project]
+name = "platform-ai"
+version = "0.1.0"
+description = "Framework-neutral AI building blocks: provider options, model defaults, agent registry and discovery, A2A and MCP helpers"
+requires-python = ">=3.13"
+dependencies = [
+  "a2a-sdk>=1.4",
+  "a2ui-agent-sdk>=0.15.0",
+  "ag-ui-protocol>=1.0.0",
+  "agent-client-protocol>=1.1.0",
+  "dishka>=1.10",
+  "fastapi>=0.115",
+  "fastmcp-slim[client,server]>=4.2.5,<4.2.6",
+  "httpx>=0.28",
+  "pydantic>=2.11",
+  "pydantic-settings>=2.16.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

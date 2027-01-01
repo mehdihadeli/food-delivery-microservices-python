@@ -1,0 +1,21 @@
+[project]
+name = "platform-ai-agent-framework"
+version = "0.1.0"
+description = "Microsoft Agent Framework integration: chat clients, embeddings, agents as tools, MCP tools, A2A and orchestrations"
+requires-python = ">=3.13"
+dependencies = [
+  "agent-framework-a2a>=1.0.0b261215",
+  "agent-framework-core>=1.29",
+  "agent-framework-ollama>=1.0.0b261112",
+  "agent-framework-openai>=1.0",
+  "agent-framework-orchestrations>=1.4",
+  "dishka>=1.10",
+  "platform-ai",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-ai = { workspace = true }

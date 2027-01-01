@@ -1,0 +1,19 @@
+[project]
+name = "catalogs-testkit"
+version = "0.1.0"
+description = "Fakers that build valid Catalogs aggregates and requests for tests."
+requires-python = ">=3.13"
+dependencies = [
+  "catalogs",
+  "faker>=37",
+  "platform-testing",
+  "sqlalchemy[asyncio]>=2.0.40",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+catalogs = { workspace = true }
+platform-testing = { workspace = true }

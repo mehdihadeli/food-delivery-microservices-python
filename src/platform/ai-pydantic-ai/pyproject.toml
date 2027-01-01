@@ -1,0 +1,17 @@
+[project]
+name = "platform-ai-pydantic-ai"
+version = "0.1.0"
+description = "Pydantic AI integration: models, embeddings, agents as tools, MCP toolsets, A2A and orchestration"
+requires-python = ">=3.13"
+dependencies = [
+  "dishka>=1.10",
+  "platform-ai",
+  "pydantic-ai-slim[mcp,openai]>=2.83",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-ai = { workspace = true }

@@ -1,0 +1,18 @@
+[project]
+name = "platform-health-check"
+version = "0.1.0"
+description = "Liveness and readiness endpoints with infrastructure and resource probes for FastAPI"
+requires-python = ">=3.13"
+dependencies = [
+  "dishka>=1.10",
+  "fastapi>=0.115",
+  "fastapi-healthchecks>=1.1.0",
+  "httpx>=0.28",
+  "psutil>=7.0",
+  "pydantic-settings>=2.16.4",
+  "sqlalchemy>=2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

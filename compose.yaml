@@ -1,0 +1,255 @@
+# Local development stack: catalogs service, PostgreSQL, RabbitMQ, Redis, MongoDB, MinIO and Keycloak.
+# The observability stack (collector, Jaeger, Zipkin, Prometheus, Grafana, Tempo, Loki) is the
+# "observability" profile: docker compose --profile observability up
+# Copy .env.example to .env and set every required credential before running.
+name: food-delivery
+
+services:
+  db:
+    image: postgres:19.0
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    # PostgreSQL 18+ images expect the mount at /var/lib/postgresql, not .../data.
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      # Creates one database per service; runs only when the data volume is empty.
+      - ./deployments/docker-compose/configs/init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql:ro
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d catalogs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  catalogs:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        SERVICE: catalogs
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+    environment:
+      CATALOGS_MIGRATE_ON_STARTUP: "true"
+      # The password is embedded in the URL, so POSTGRES_PASSWORD must use URL-safe characters.
+      POSTGRES_CONNECTION_STRING: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/catalogs
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:?Set RABBITMQ_USERNAME in .env}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
+      CACHE_REDIS__CONNECTION_URL: redis://:${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}@redis:6379/0
+      KEYCLOAK_SERVER_URL: http://keycloak:8080
+      KEYCLOAK_REALM: food-delivery-microservices
+      KEYCLOAK_AUDIENCE: catalogs-microservice-client
+      TELEMETRY_SERVICE_NAME: catalogs
+      TELEMETRY_OTLP__ENABLED: "false"
+    ports:
+      - "127.0.0.1:${CATALOGS_PORT:-8000}:8000"
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4.3.5-management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?Set RABBITMQ_USERNAME in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:8.10.1
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    # $$ defers expansion to the container shell, so the password is not written into the compose file.
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      # redis-cli reads REDISCLI_AUTH, which keeps the password off the health check command line.
+      test: ["CMD-SHELL", "REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:9.0.2
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:?Set MONGO_USERNAME in .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Set MONGO_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  minio:
+    # S3-compatible object storage for product images. Pinned release; console on port 9001.
+    image: minio/minio:RELEASE.2025-10-15T17-29-55Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+
+  keycloak:
+    # start-dev: HTTP, file-backed H2 in the keycloak-data volume. Not for production.
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?Set KEYCLOAK_ADMIN_USERNAME in .env}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD in .env}
+      # Tokens carry this issuer; the back channel stays reachable by container name.
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT:-8080}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      # Management interface (port 9000) serves /health and /metrics.
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_TRACING_ENABLED: ${KEYCLOAK_TRACING_ENABLED:-false}
+      KC_TRACING_ENDPOINT: http://otel-collector:4317
+      # Replace the ${...} placeholders in the realm file at import time.
+      APP_ADMIN_PASSWORD: ${KEYCLOAK_APP_ADMIN_PASSWORD:?Set KEYCLOAK_APP_ADMIN_PASSWORD in .env}
+      USER_PASSWORD: ${KEYCLOAK_APP_USER_PASSWORD:?Set KEYCLOAK_APP_USER_PASSWORD in .env}
+      TEST_RESOURCE_OWNER_CLIENT_SECRET: ${KEYCLOAK_TEST_RESOURCE_OWNER_CLIENT_SECRET:?Set KEYCLOAK_TEST_RESOURCE_OWNER_CLIENT_SECRET in .env}
+      TEST_CLIENT_CREDENTIALS_SECRET: ${KEYCLOAK_TEST_CLIENT_CREDENTIALS_SECRET:?Set KEYCLOAK_TEST_CLIENT_CREDENTIALS_SECRET in .env}
+      APP_CLIENT_CREDENTIALS_SECRET: ${KEYCLOAK_APP_CLIENT_CREDENTIALS_SECRET:?Set KEYCLOAK_APP_CLIENT_CREDENTIALS_SECRET in .env}
+      API_GATEWAY_CLIENT_SECRET: ${KEYCLOAK_API_GATEWAY_CLIENT_SECRET:?Set KEYCLOAK_API_GATEWAY_CLIENT_SECRET in .env}
+      USERS_MICROSERVICE_CLIENT_SECRET: ${KEYCLOAK_USERS_CLIENT_SECRET:?Set KEYCLOAK_USERS_CLIENT_SECRET in .env}
+      CUSTOMERS_MICROSERVICE_CLIENT_SECRET: ${KEYCLOAK_CUSTOMERS_CLIENT_SECRET:?Set KEYCLOAK_CUSTOMERS_CLIENT_SECRET in .env}
+      CATALOGS_MICROSERVICE_CLIENT_SECRET: ${KEYCLOAK_CATALOGS_CLIENT_SECRET:?Set KEYCLOAK_CATALOGS_CLIENT_SECRET in .env}
+      ORDERS_MICROSERVICE_CLIENT_SECRET: ${KEYCLOAK_ORDERS_CLIENT_SECRET:?Set KEYCLOAK_ORDERS_CLIENT_SECRET in .env}
+    ports:
+      - "127.0.0.1:${KEYCLOAK_PORT:-8080}:8080"
+      - "127.0.0.1:${KEYCLOAK_MANAGEMENT_PORT:-9080}:9000"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+      # Import is skipped when the realm already exists in keycloak-data.
+      - ./deployments/docker-compose/configs/food-delivery-microservices-realm.json:/opt/keycloak/data/import/food-delivery-microservices-realm.json:ro
+    healthcheck:
+      # The image has no curl; read the readiness endpoint through bash /dev/tcp.
+      test:
+        - CMD-SHELL
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/9000 &&
+          printf 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          grep -q '"status": "UP"' <&3
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+    restart: unless-stopped
+
+  otel-collector:
+    profiles: [observability]
+    image: otel/opentelemetry-collector-contrib:0.141.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./docker/otel-collector/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
+      - zipkin
+      - tempo
+      - loki
+      - prometheus
+    restart: unless-stopped
+
+  jaeger:
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.12.0
+    ports:
+      - "127.0.0.1:16686:16686"
+    restart: unless-stopped
+
+  zipkin:
+    profiles: [observability]
+    image: openzipkin/zipkin:3.5
+    ports:
+      - "127.0.0.1:9411:9411"
+    restart: unless-stopped
+
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.7.3
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      # The collector writes metrics here.
+      - --web.enable-remote-write-receiver
+    volumes:
+      - ./deployments/docker-compose/configs/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    restart: unless-stopped
+
+  tempo:
+    profiles: [observability]
+    image: grafana/tempo:2.9.0
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./deployments/docker-compose/configs/tempo.yaml:/etc/tempo.yaml:ro
+    restart: unless-stopped
+
+  loki:
+    profiles: [observability]
+    image: grafana/loki:3.5.8
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+    volumes:
+      - ./deployments/docker-compose/configs/loki-config.yaml:/etc/loki/local-config.yaml:ro
+    restart: unless-stopped
+
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.2.1
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?Set GRAFANA_ADMIN_USER in .env}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+    volumes:
+      - ./deployments/docker-compose/configs/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deployments/docker-compose/configs/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  rabbitmq-data:
+  redis-data:
+  mongo-data:
+  minio-data:
+  keycloak-data:

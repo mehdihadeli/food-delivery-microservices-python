@@ -1,0 +1,23 @@
+.git
+.github
+.agents
+.claude
+.venv
+.env
+.env.*
+!.env.example
+docs
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/htmlcov
+**/tests
+**/*.db
+**/*.egg-info
+**/build
+**/dist
+
+# Workspace members the image needs to resolve uv.lock
+!tests/catalogs-testkit

@@ -1,0 +1,117 @@
+"""FastAPI web building blocks: problem details, CORS, compression, rate limiting, versioning,
+endpoint mapping helpers and module composition."""
+
+from platform_web.compression import CompressionOptions, add_compression
+from platform_web.cors import CorsOptions, add_default_cors
+from platform_web.defaults import configure_web_defaults
+from platform_web.endpoints import (
+    MinimalEndpoint,
+    discover_endpoints,
+    humanize,
+    map_command_endpoint,
+    map_command_endpoint_with_result,
+    map_minimal_endpoints,
+    map_query_endpoint,
+)
+from platform_web.environments import (
+    Environments,
+    current_environment,
+    is_development,
+    is_production,
+    is_test,
+)
+from platform_web.http_client import ensure_success_status_code_with_detail
+from platform_web.modules import (
+    ApplicationBuilder,
+    ModuleConfiguration,
+    SharedModulesConfiguration,
+    add_modules_services,
+    configure_modules,
+    discover_modules,
+    map_modules_endpoints,
+)
+from platform_web.parameters import ParameterPick, all_values, get_collection, get_value
+from platform_web.problem_details import (
+    PROBLEM_MEDIA_TYPE,
+    DefaultProblemDetailMapper,
+    ProblemDetailMapper,
+    ProblemDetails,
+    ProblemDetailsFactory,
+    ProblemDetailsMiddleware,
+    add_problem_details,
+    conflict_problem,
+    forbidden_problem,
+    internal_problem,
+    not_found_problem,
+    problem_response,
+    problem_responses,
+    unauthorized_problem,
+)
+from platform_web.rate_limit import (
+    FixedWindowRateLimiter,
+    RateLimitMiddleware,
+    RateLimitOptions,
+    add_rate_limiting,
+)
+from platform_web.versioning import (
+    ApiVersion,
+    ApiVersionDependency,
+    SunsetPolicy,
+    VersioningOptions,
+    get_requested_api_version,
+)
+
+__all__ = [
+    "PROBLEM_MEDIA_TYPE",
+    "ApiVersion",
+    "ApiVersionDependency",
+    "ApplicationBuilder",
+    "CompressionOptions",
+    "CorsOptions",
+    "DefaultProblemDetailMapper",
+    "Environments",
+    "FixedWindowRateLimiter",
+    "MinimalEndpoint",
+    "ModuleConfiguration",
+    "ParameterPick",
+    "ProblemDetailMapper",
+    "ProblemDetails",
+    "ProblemDetailsFactory",
+    "ProblemDetailsMiddleware",
+    "RateLimitMiddleware",
+    "RateLimitOptions",
+    "SharedModulesConfiguration",
+    "SunsetPolicy",
+    "VersioningOptions",
+    "add_compression",
+    "add_default_cors",
+    "add_modules_services",
+    "add_problem_details",
+    "add_rate_limiting",
+    "all_values",
+    "configure_modules",
+    "configure_web_defaults",
+    "conflict_problem",
+    "current_environment",
+    "discover_endpoints",
+    "discover_modules",
+    "ensure_success_status_code_with_detail",
+    "forbidden_problem",
+    "get_collection",
+    "get_requested_api_version",
+    "get_value",
+    "humanize",
+    "internal_problem",
+    "is_development",
+    "is_production",
+    "is_test",
+    "map_command_endpoint",
+    "map_command_endpoint_with_result",
+    "map_minimal_endpoints",
+    "map_modules_endpoints",
+    "map_query_endpoint",
+    "not_found_problem",
+    "problem_response",
+    "problem_responses",
+    "unauthorized_problem",
+]

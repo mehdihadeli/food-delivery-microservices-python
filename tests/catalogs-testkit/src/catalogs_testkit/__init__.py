@@ -1,0 +1,1 @@
+"""Fakers for Catalogs tests."""

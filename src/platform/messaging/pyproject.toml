@@ -1,0 +1,25 @@
+[project]
+name = "platform-messaging"
+version = "0.1.0"
+description = "RabbitMQ messaging over FastStream with transactional outbox, inbox and metadata propagation"
+requires-python = ">=3.13"
+dependencies = [
+  "dishka>=1.6",
+  "faststream-outbox>=1.1.0",
+  "faststream[rabbit]>=0.6",
+  "platform-abstractions",
+  "platform-core",
+  "platform-serialization",
+  "pydantic>=2.11",
+  "pydantic-settings>=2.16.4",
+  "sqlalchemy[asyncio]>=2.0.40",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-abstractions = { workspace = true }
+platform-core = { workspace = true }
+platform-serialization = { workspace = true }

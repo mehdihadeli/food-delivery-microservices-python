@@ -1,0 +1,43 @@
+[project]
+name = "platform-testing"
+version = "0.1.0"
+description = "Shared test infrastructure: pytest plugin, testcontainers fixtures, fake auth, assertions, fakes and an ASGI application factory"
+requires-python = ">=3.13"
+dependencies = [
+  "aio-pika>=9",
+  "asgi-lifespan>=2.1",
+  "asyncpg>=0.30",
+  "dirty-equals>=0.9",
+  "dishka>=1.6",
+  "faker>=37",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "platform-abstractions",
+  "platform-core",
+  "platform-messaging",
+  "platform-security",
+  "polyfactory>=2.21",
+  "pydantic-settings>=2.16.4",
+  "pyjwt[crypto]>=2.10",
+  "pymongo>=4.13",
+  "pytest>=8.4",
+  "pytest-asyncio>=1.0",
+  "pytest-httpserver>=1.1",
+  "redis>=6.0",
+  "sqlalchemy[asyncio]>=2.0.40",
+  "testcontainers[mongodb,postgres,rabbitmq,redis]>=4.15.0",
+  "uvicorn>=0.34",
+]
+
+[project.entry-points.pytest11]
+platform_testing = "platform_testing.plugin"
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-abstractions = { workspace = true }
+platform-core = { workspace = true }
+platform-messaging = { workspace = true }
+platform-security = { workspace = true }

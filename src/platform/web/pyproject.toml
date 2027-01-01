@@ -1,0 +1,23 @@
+[project]
+name = "platform-web"
+version = "0.1.0"
+description = "FastAPI helpers: problem details, exception handling, versioning, endpoints and modules"
+requires-python = ">=3.13"
+dependencies = [
+  "dishka>=1.10",
+  "fastapi>=0.115",
+  "httpx>=0.28",
+  "opentelemetry-api>=1.46",
+  "platform-abstractions",
+  "platform-core",
+  "pydantic-settings>=2.16.4",
+  "starlette-compress>=3",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-abstractions = { workspace = true }
+platform-core = { workspace = true }

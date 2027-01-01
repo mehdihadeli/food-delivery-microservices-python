@@ -1,0 +1,194 @@
+{
+  "skills": {
+    "auditing-python-security": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "bd83cd05ecfbe4c0674b92f69264976d9adf9753d73594644ac5d1940ca597dc",
+      "skillPath": "skills/python/security-audit/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "building-llm-backed-features": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "c6117ae053761203a092e81ec958478cad4846c057cb0e8f2d3ddf0ab9d2c730",
+      "skillPath": "skills/python/llm-features/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "building-python-clis": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "4e5fec888bb7c3e1f156530032ee2cc8977c2f89956b4b8e6deef353e00453bc",
+      "skillPath": "skills/python/cli-development/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "building-python-communities": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "f79a682481931e766ccab645dabeb8cb8563faaa7ae8ce979fa4d7510517efd7",
+      "skillPath": "skills/python/community/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "building-python-mcp-servers": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "d482957d03711fad72ebb94f273012e979e046889e0a5524e3088df5ab7df8f5",
+      "skillPath": "skills/python/mcp-servers/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "building-python-web-apps": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "994cfc4f9d3fd71861cfa118e6d11e6586ea435464772044245ffefb0c629b29",
+      "skillPath": "skills/python/web-app-architecture/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "designing-python-apis": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "98b8c877a6e5480f0029fd6911565f6df915a35c073b9a6020787fb4fad25989",
+      "skillPath": "skills/python/api-design/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "documenting-python-libraries": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "f3b97cb4f7a05adde3a5c7be11a2691534656184ef2bd3fa2f89c75d3d1dd2b5",
+      "skillPath": "skills/python/documentation/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "guarding-destructive-operations": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "44abab826044e75a3b705a66428e4ff22580d238de5a57cb01949877de35e6a6",
+      "skillPath": "skills/common/destructive-operations/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "improving-python-code-quality": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "e31b88fdab4ce24822f72e47360b67b355866507bccc7a011963137e39a4d19d",
+      "skillPath": "skills/python/code-quality/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "managing-python-releases": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "c4579d8c4391c8753676357bba6d503d0a2cac96d2529d00542429f17bc6c548",
+      "skillPath": "skills/python/release-management/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "mastering-python-skill": {
+      "commit": "2781781426eaf50a2be8af48e48d7cfe514185c4",
+      "computedHash": "b8e447e89c69fd6bd671fc0970f7c1f7e9f608f8fc749cdc8cfccd391359c81d",
+      "skillPath": "skills/mastering-python-skill/SKILL.md",
+      "source": "SpillwaveSolutions/mastering-python-skill-plugin",
+      "sourceType": "github"
+    },
+    "modern-python": {
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "computedHash": "6f78e1948cc291dfc71672a87f83a02de3cec01545ed289312ce432d129ec00b",
+      "skillPath": "plugins/modern-python/skills/modern-python/SKILL.md",
+      "source": "trailofbits/skills",
+      "sourceType": "github"
+    },
+    "optimizing-python-performance": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "38a1e116eb90e15a9a9bafe5e9aabf36b47062d7579fdc477bc6ea92a4738a2e",
+      "skillPath": "skills/python/performance/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "packaging-python-libraries": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "53fcbad4b399f5550db19b8f46c978c549efed69dd0e50669484e34038fd312b",
+      "skillPath": "skills/python/packaging/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "python-build-tools": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "01e49175c3cd971f41bde5176fa145613d46a000fba9d596dad5796a15ce4714",
+      "skillPath": "skills/python-build-tools/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "python-fastapi": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "352d0e249b6da58f7dec4d91f2005b7eed7c921cfc723160fa79d185012e3682",
+      "skillPath": "skills/python-fastapi/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "python-modern-python": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "371b972f012b925eeb97f999081c2ab2979d7604093d2a0570dbd7e99c7c5e23",
+      "skillPath": "skills/python-modern-python/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "python-monorepo": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "7288e6583fdc7f74e20b7c32485b930e070b722d88061c35d2f2e8968269697b",
+      "skillPath": "skills/python-monorepo/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "python-sqlalchemy": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "82e894f2290ac532c855ec091d6c393364a64852a25f82b8345829d593d0b0bd",
+      "skillPath": "skills/python-sqlalchemy/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "python-temporal": {
+      "commit": "4d2ccb744db9c90bf786a8c261e7be0cd4c8c57e",
+      "computedHash": "6dae3110125add06271a10027058428fd3db24eb8dbbb7f78308b3f1e3c114e6",
+      "skillPath": "skills/python-temporal/SKILL.md",
+      "source": "martinffx/python-skills",
+      "sourceType": "github"
+    },
+    "reporting-derived-metrics": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "b2626dbde84024fa19e1082fbdb362e70ed8d5869c4cfa33bca997e83b06b7b4",
+      "skillPath": "skills/common/derived-metrics/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "reviewing-python-libraries": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "d30f545e16d8814aea614a714fce78eaf249df11eb8525bddd5f78c1db957a5d",
+      "skillPath": "skills/python/library-review/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "setting-up-python-libraries": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "46a55b0ea05965b5cc15908e2e846e0c1ba2ebe2383258405e97b06beeaf5ffd",
+      "skillPath": "skills/python/project-setup/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "shipping-across-surfaces": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "514cf8b85631db031e69206580f3d5744fc82071e349129826796ed574f547c9",
+      "skillPath": "skills/common/cross-surface-changes/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "testing-python-libraries": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "d71163896da3ebda3a8dd31a011626d5bd7e6aeb6abf4159a72c388bdd28f12c",
+      "skillPath": "skills/python/testing-strategy/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    },
+    "verifying-external-behavior": {
+      "commit": "28a36995fdcf862752598873a2abc3eef550de1c",
+      "computedHash": "89be78f992f6bf25d74150f75fb4a00bfd57dcd1067f0f7b35465feef47ae45f",
+      "skillPath": "skills/common/verifying-external-behavior/SKILL.md",
+      "source": "wdm0006/python-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

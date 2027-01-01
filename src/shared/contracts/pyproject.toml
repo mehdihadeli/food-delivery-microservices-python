@@ -1,0 +1,16 @@
+[project]
+name = "food-delivery-contracts"
+version = "0.1.0"
+description = "Integration events and authorization constants shared by every food delivery service."
+requires-python = ">=3.13"
+dependencies = [
+  "platform-core",
+  "pydantic[email]>=2.11",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+platform-core = { workspace = true }

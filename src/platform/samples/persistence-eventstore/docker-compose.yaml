@@ -1,0 +1,18 @@
+# Local KurrentDB (EventStoreDB) for the persistence-eventstore sample. Start: docker compose up -d
+# pull_policy: missing uses a local image and pulls only when it is absent.
+# Insecure, in-memory mode for local development only; data is lost on removal.
+services:
+  eventstore:
+    image: eventstore/eventstore:latest
+    pull_policy: missing
+    restart: unless-stopped
+    environment:
+      EVENTSTORE_CLUSTER_SIZE: 1
+      EVENTSTORE_RUN_PROJECTIONS: All
+      EVENTSTORE_START_STANDARD_PROJECTIONS: "false"
+      EVENTSTORE_HTTP_PORT: 2113
+      EVENTSTORE_INSECURE: "true"
+      EVENTSTORE_ENABLE_ATOM_PUB_OVER_HTTP: "true"
+      EVENTSTORE_MEM_DB: "true"
+    ports:
+      - "127.0.0.1:${EVENT_STORE_HTTP_PORT:-2113}:2113"
